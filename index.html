@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Quản Lý Ký Túc Xá - DMIS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <div class="flex h-screen overflow-hidden">
+        <div class="w-64 bg-indigo-900 text-white flex flex-col shadow-xl">
+            <div class="p-5 text-xl font-bold tracking-wider border-b border-indigo-800 flex items-center gap-3">
+                <i class="fa-solid px-2 fa-hotel text-amber-400"></i> KTX MANAGER
+            </div>
+            <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+                <button onclick="switchTab('dashboard')" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg bg-indigo-800 text-white font-medium transition-all">
+                    <i class="fa-solid fa-chart-pie w-5"></i> Tổng quan
+                </button>
+                <button onclick="switchTab('rooms')" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-indigo-200 hover:bg-indigo-800 hover:text-white font-medium transition-all">
+                    <i class="fa-solid fa-door-open w-5"></i> Quản lý Phòng & CSVC
+                </button>
+                <button onclick="switchTab('students')" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-indigo-200 hover:bg-indigo-800 hover:text-white font-medium transition-all">
+                    <i class="fa-solid fa-users w-5"></i> Quản lý Sinh viên
+                </button>
+                <button onclick="switchTab('contracts')" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-indigo-200 hover:bg-indigo-800 hover:text-white font-medium transition-all">
+                    <i class="fa-solid fa-file-contract w-5"></i> Quản lý Hợp đồng
+                </button>
+                <button onclick="switchTab('utilities')" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-indigo-200 hover:bg-indigo-800 hover:text-white font-medium transition-all">
+                    <i class="fa-solid fa-bolt w-5"></i> Điện, Nước & Hóa đơn
+                </button>
+                <button onclick="switchTab('incidents')" class="tab-btn w-full flex items-center gap-3 px-4 py-3 rounded-lg text-indigo-200 hover:bg-indigo-800 hover:text-white font-medium transition-all">
+                    <i class="fa-solid fa-screwdriver-wrench w-5"></i> Sự cố & Bảo trì
+                </button>
+            </nav>
+            <div class="p-4 border-t border-indigo-800 text-sm text-indigo-300 text-center">
+                Hệ thống Quản lý KTX v1.0
+            </div>
+        </div>
+
+        <div class="flex-1 flex flex-col overflow-y-auto">
+            <header class="bg-white shadow-sm px-8 py-4 flex justify-between items-center sticky top-0 z-10">
+                <h1 id="page-title" class="text-2xl font-bold text-gray-800">Tổng quan hệ thống</h1>
+                <div class="flex items-center gap-4">
+                    <span class="text-sm text-gray-500"><i class="fa-regular fa-calendar-days mr-1"></i> Học kỳ I</span>
+                    <div class="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold shadow">
+                        AD
+                    </div>
+                </div>
+            </header>
+
+            <main class="p-8 flex-1">
+                
+                <section id="dashboard-tab" class="tab-content space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-400 font-medium uppercase">Tổng số phòng</p>
+                                <h3 class="text-3xl font-bold text-gray-800 mt-1">45 Phòng</h3>
+                            </div>
+                            <div class="w-12 h-12 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-xl"><i class="fa-solid fa-bed"></i></div>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-400 font-medium uppercase">Sinh viên đang ở</p>
+                                <h3 class="text-3xl font-bold text-gray-800 mt-1">178 SV</h3>
+                            </div>
+                            <div class="w-12 h-12 rounded-lg bg-green-50 text-green-600 flex items-center justify-center text-xl"><i class="fa-solid fa-user-graduate"></i></div>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-400 font-medium uppercase font-bold text-red-500">Hóa đơn chưa thu</p>
+                                <h3 class="text-3xl font-bold text-gray-800 mt-1">12 HĐ</h3>
+                            </div>
+                            <div class="w-12 h-12 rounded-lg bg-red-50 text-red-600 flex items-center justify-center text-xl"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-400 font-medium uppercase">Sự cố chờ sửa</p>
+                                <h3 class="text-3xl font-bold text-gray-800 mt-1">3 Ca</h3>
+                            </div>
+                            <div class="w-12 h-12 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-xl"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                        <h4 class="text-lg font-bold text-gray-800 mb-4"><i class="fa-solid fa-bell text-red-500 mr-2"></i>Cảnh báo Hóa đơn Điện Nước chưa thanh toán</h4>
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-gray-200 text-sm text-gray-400 uppercase">
+                                    <th class="pb-3">Mã phòng</th>
+                                    <th class="pb-3">Tháng</th>
+                                    <th class="pb-3">Tiền Điện + Nước</th>
+                                    <th class="pb-3">Tiền Phòng</th>
+                                    <th class="pb-3">Tổng cộng</th>
+                                    <th class="pb-3">Hành động</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-sm text-gray-600 divide-y divide-gray-100">
+                                <tr>
+                                    <td class="py-3 font-semibold text-gray-800">P101</td>
+                                    <td class="py-3">09/2026</td>
+                                    <td class="py-3">750,000đ</td>
+                                    <td class="py-3">1,200,000đ</td>
+                                    <td class="py-3 text-red-600 font-bold">1,950,000đ</td>
+                                    <td class="py-3"><button class="px-3 py-1 bg-green-500 text-white rounded text-xs hover:bg-green-600">Thu tiền</button></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 font-semibold text-gray-800">P205</td>
+                                    <td class="py-3">09/2026</td>
+                                    <td class="py-3">910,000đ</td>
+                                    <td class="py-3">1,200,000đ</td>
+                                    <td class="py-3 text-red-600 font-bold">2,110,000đ</td>
+                                    <td class="py-3"><button class="px-3 py-1 bg-green-500 text-white rounded text-xs hover:bg-green-600">Thu tiền</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="rooms-tab" class="tab-content hidden space-y-6">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-bold text-gray-800">Danh sách phòng hiện tại</h3>
+                        <button class="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 shadow"><i class="fa-solid fa-plus mr-2"></i>Thêm Phòng Mới</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 space-y-4">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="text-xl font-bold text-gray-800">Phòng 101</h4>
+                                    <span class="inline-block px-2 py-0.5 bg-blue-100 text-blue-700 text-xs rounded-full font-medium mt-1">Loại: Tiêu chuẩn</span>
+                                </div>
+                                <span class="px-2.5 py-1 bg-green-100 text-green-700 text-xs font-bold rounded-full">Còn chỗ (2/4)</span>
+                            </div>
+                            <div class="border-t border-b border-gray-100 py-3 text-sm space-y-1.5 text-gray-600">
+                                <p><i class="fa-solid fa-money-bill-wave w-5 text-gray-400"></i> Giá phòng: <span class="font-semibold text-gray-800">1,200,000đ / tháng</span></p>
+                                <p><i class="fa-solid fa-plug-dashed w-5 text-gray-400"></i> Thiết bị: Điều hòa (Tốt), Bình nóng lạnh (<span class="text-red-500 font-medium">Hỏng</span>)</p>
+                            </div>
+                            <div class="flex justify-end gap-2 text-xs">
+                                <button class="px-3 py-1.5 border border-gray-200 text-gray-600 rounded hover:bg-gray-50">Sửa CSVC</button>
+                                <button class="px-3 py-1.5 bg-indigo-50 text-indigo-600 font-medium rounded hover:bg-indigo-100">Xem chi tiết</button>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 space-y-4">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="text-xl font-bold text-gray-800">Phòng 102</h4>
+                                    <span class="inline-block px-2 py-0.5 bg-purple-100 text-purple-700 text-xs rounded-full font-medium mt-1">Loại: VIP (Nam)</span>
+                                </div>
+                                <span class="px-2.5 py-1 bg-amber-100 text-amber-700 text-xs font-bold rounded-full">Đầy phòng (2/2)</span>
+                            </div>
+                            <div class="border-t border-b border-gray-100 py-3 text-sm space-y-1.5 text-gray-600">
+                                <p><i class="fa-solid fa-money-bill-wave w-5 text-gray-400"></i> Giá phòng: <span class="font-semibold text-gray-800">2,500,000đ / tháng</span></p>
+                                <p><i class="fa-solid fa-plug-dashed w-5 text-gray-400"></i> Thiết bị: Tủ lạnh (Tốt), Điều hòa (Tốt), SmartTV (Tốt)</p>
+                            </div>
+                            <div class="flex justify-end gap-2 text-xs">
+                                <button class="px-3 py-1.5 border border-gray-200 text-gray-600 rounded hover:bg-gray-50">Sửa CSVC</button>
+                                <button class="px-3 py-1.5 bg-indigo-50 text-indigo-600 font-medium rounded hover:bg-indigo-100">Xem chi tiết</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="students-tab" class="tab-content hidden space-y-6">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-bold text-gray-800">Danh sách Sinh viên đang lưu trú</h3>
+                        <button class="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 shadow"><i class="fa-solid fa-user-plus mr-2"></i>Tiếp nhận Sinh viên</button>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="bg-gray-50 border-b border-gray-100 text-sm text-gray-500 uppercase font-medium">
+                                <tr>
+                                    <th class="p-4">Mã SV</th>
+                                    <th class="p-4">Họ và Tên</th>
+                                    <th class="p-4">Lớp / Ngành</th>
+                                    <th class="p-4">Phòng</th>
+                                    <th class="p-4">Kỷ luật</th>
+                                    <th class="p-4">Hành động</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-sm text-gray-600 divide-y divide-gray-100">
+                                <tr>
+                                    <td class="p-4 font-semibold text-indigo-600">SV001</td>
+                                    <td class="p-4 font-medium text-gray-800">Nguyễn Văn A</td>
+                                    <td class="p-4">D23CNTT01 / Công nghệ thông tin</td>
+                                    <td class="p-4"><span class="px-2 py-1 bg-gray-100 rounded text-gray-700 font-bold">P101</span></td>
+                                    <td class="p-4"><span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded text-xs font-semibold">1 Khiển trách</span></td>
+                                    <td class="p-4 flex gap-2">
+                                        <button class="text-indigo-600 hover:underline">Chi tiết</button>
+                                        <span class="text-gray-300">|</span>
+                                        <button class="text-red-500 hover:underline">Kỷ luật</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-semibold text-indigo-600">SV002</td>
+                                    <td class="p-4 font-medium text-gray-800">Trần Thị B</td>
+                                    <td class="p-4">D23TMDT02 / Thương mại điện tử</td>
+                                    <td class="p-4"><span class="px-2 py-1 bg-gray-100 rounded text-gray-700 font-bold">P101</span></td>
+                                    <td class="p-4"><span class="text-gray-400">Không có</span></td>
+                                    <td class="p-4 flex gap-2">
+                                        <button class="text-indigo-600 hover:underline">Chi tiết</button>
+                                        <span class="text-gray-300">|</span>
+                                        <button class="text-red-500 hover:underline">Kỷ luật</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="contracts-tab" class="tab-content hidden space-y-6">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-bold text-gray-800">Quản lý Hợp đồng Lưu trú</h3>
+                        <button class="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 shadow"><i class="fa-solid fa-file-signature mr-2"></i>Tạo Hợp Đồng Mới</button>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="bg-gray-50 border-b border-gray-100 text-sm text-gray-500 uppercase font-medium">
+                                <tr>
+                                    <th class="p-4">Mã HĐ</th>
+                                    <th class="p-4">Sinh viên</th>
+                                    <th class="p-4">Phòng xếp</th>
+                                    <th class="p-4">Ngày bắt đầu</th>
+                                    <th class="p-4">Ngày kết thúc</th>
+                                    <th class="p-4">Trạng thái</th>
+                                    <th class="p-4">Hành động</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-sm text-gray-600 divide-y divide-gray-100">
+                                <tr>
+                                    <td class="p-4 font-semibold">HD001</td>
+                                    <td class="p-4">Nguyễn Văn A (SV001)</td>
+                                    <td class="p-4 font-bold">P101</td>
+                                    <td class="p-4">01/09/2026</td>
+                                    <td class="p-4">01/07/2027</td>
+                                    <td class="p-4"><span class="px-2 py-0.5 bg-green-100 text-green-700 text-xs font-bold rounded-full">Đang hiệu lực</span></td>
+                                    <td class="p-4"><button class="px-3 py-1 bg-red-50 border border-red-200 text-red-600 text-xs font-medium rounded hover:bg-red-100">Thanh lý trước hạn</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="utilities-tab" class="tab-content hidden space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 space-y-4 h-fit">
+                            <h4 class="text-base font-bold text-gray-800 border-b border-gray-100 pb-2"><i class="fa-solid fa-pen-to-square mr-2 text-indigo-600"></i>Ghi chỉ số Điện/Nước tháng mới</h4>
+                            <form class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Chọn Phòng</label>
+                                    <select class="w-full border border-gray-200 rounded p-2 text-sm bg-gray-50 focus:outline-indigo-600">
+                                        <option>Phòng 101</option>
+                                        <option>Phòng 102</option>
+                                    </select>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Số Điện Cũ</label>
+                                        <input type="number" value="300" disabled class="w-full border border-gray-200 bg-gray-100 rounded p-2 text-sm text-gray-400">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Số Điện Mới</label>
+                                        <input type="number" placeholder="Nhập số mới" class="w-full border border-gray-200 rounded p-2 text-sm focus:outline-indigo-600">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Số Nước Cũ</label>
+                                        <input type="number" value="50" disabled class="w-full border border-gray-200 bg-gray-100 rounded p-2 text-sm text-gray-400">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Số Nước Mới</label>
+                                        <input type="number" placeholder="Nhập số mới" class="w-full border border-gray-200 rounded p-2 text-sm focus:outline-indigo-600">
+                                    </div>
+                                </div>
+                                <button type="button" class="w-full py-2 bg-indigo-600 text-white rounded text-sm font-semibold hover:bg-indigo-700 shadow mt-2">Tính toán & Chốt Hóa Đơn</button>
+                            </form>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 md:col-span-2 space-y-4">
+                            <h4 class="text-base font-bold text-gray-800 border-b border-gray-100 pb-2"><i class="fa-solid fa-receipt mr-2 text-indigo-600"></i>Lịch sử hóa đơn</h4>
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="text-gray-400 uppercase text-xs border-b border-gray-100">
+                                        <th class="pb-2">Mã Hóa Đơn</th>
+                                        <th class="pb-2">Phòng</th>
+                                        <th class="pb-2">Kỳ Tháng</th>
+                                        <th class="pb-2">Tổng Số Tiền</th>
+                                        <th class="pb-2">Trạng thái</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-50 text-gray-600">
+                                    <tr>
+                                        <td class="py-3 font-semibold">BILL_P101_09</td>
+                                        <td class="py-3 font-bold">P101</td>
+                                        <td class="py-3">09/2026</td>
+                                        <td class="py-3 text-gray-800 font-semibold">1,950,000đ</td>
+                                        <td class="py-3"><span class="px-2 py-0.5 bg-red-100 text-red-700 rounded text-xs font-bold">Chưa trả</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 font-semibold">BILL_P102_09</td>
+                                        <td class="py-3 font-bold">P102</td>
+                                        <td class="py-3">09/2026</td>
+                                        <td class="py-3 text-gray-800 font-semibold">3,200,000đ</td>
+                                        <td class="py-3"><span class="px-2 py-0.5 bg-green-100 text-green-700 rounded text-xs font-bold">Đã thanh toán</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="incidents-tab" class="tab-content hidden space-y-6">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-bold text-gray-800">Báo cáo sự cố từ các phòng</h3>
+                        <button class="px-4 py-2 bg-amber-500 text-white rounded-lg text-sm font-medium hover:bg-amber-600 shadow"><i class="fa-solid fa-bullhorn mr-2"></i>Ghi Nhận Sự Cố Mới</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white p-5 rounded-xl border-l-4 border-red-500 shadow-sm space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span class="px-2 py-0.5 bg-red-100 text-red-800 rounded font-bold text-xs">Mã sự cố: SC001</span>
+                                <span class="text-xs text-gray-400">10:30 - 28/06/2026</span>
+                            </div>
+                            <p class="text-sm font-semibold text-gray-800">Phòng 101 báo: Bình nóng lạnh bật không lên nước ấm, nghi bị hỏng rơ le.</p>
+                            <div class="flex justify-between items-center border-t border-gray-50 pt-3 text-xs">
+                                <span class="text-gray-500 font-medium"><i class="fa-solid fa-circle-dot text-amber-500 mr-1"></i> Trạng thái: <span class="text-amber-600 font-bold">Chờ thợ sửa</span></span>
+                                <button class="px-3 py-1 bg-indigo-600 text-white font-medium rounded hover:bg-indigo-700">Điều thợ & Hoàn tất</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabId) {
+            // 1. Ẩn tất cả các nội dung tab
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.add('hidden'));
+
+            // 2. Hiện tab được chọn
+            document.getElementById(`${tabId}-tab`).classList.remove('hidden');
+
+            // 3. Đổi trạng thái active trên sidebar button
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-indigo-800', 'text-white');
+                btn.classList.add('text-indigo-200');
+            });
+
+            // Thêm class active cho nút vừa click
+            const activeBtn = event.currentTarget;
+            activeBtn.classList.remove('text-indigo-200');
+            activeBtn.classList.add('bg-indigo-800', 'text-white');
+
+            // 4. Cập nhật tiêu đề trang tương ứng
+            const titleMap = {
+                'dashboard': 'Tổng quan hệ thống',
+                'rooms': 'Quản lý Phòng & Cơ sở vật chất',
+                'students': 'Quản lý Sinh viên cư trú',
+                'contracts': 'Quản lý Hợp đồng lưu trú',
+                'utilities': 'Hóa đơn Điện, Nước & Tiền Phòng',
+                'incidents': 'Theo dõi Sự cố & Bảo trì thiết bị'
+            };
+            document.getElementById('page-title').innerText = titleMap[tabId];
+        }
+    </script>
+</body>
+</html>
